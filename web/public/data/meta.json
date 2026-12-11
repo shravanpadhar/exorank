@@ -1,0 +1,1 @@
+{"generated_at":"2026-12-11T00:00:00+00:00","source":"SAMPLE DATA - replace with notebook export","source_url":"https://exoplanetarchive.ipac.caltech.edu/","data_snapshot_rows":180,"counts":{"confirmed":60,"false_positive":90,"candidate":30,"candidate_gt_90":3},"model":{"name":"SAMPLE (no model has been trained)","sklearn_version":"0.0.0"},"kaggle_notebook_url":""}

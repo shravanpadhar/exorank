@@ -1,0 +1,8 @@
+# For reference only: Kaggle notebooks have these preinstalled. Do not train locally.
+scikit-learn
+pandas
+numpy
+shap
+lightgbm
+matplotlib
+requests

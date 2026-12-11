@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.vercel/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo
+web_data/
+web_data.zip
+/PROJECT_END_TO_END (1).md
