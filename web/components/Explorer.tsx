@@ -1,7 +1,6 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useMemo } from "react";
 import {
   applyFilter,
   filterFromParams,
@@ -48,11 +47,8 @@ export default function Explorer() {
   const onSort = (key: SortKey) =>
     update({ ...filter, sort_by: key, sort_dir: sortBy === key && sortDir === "desc" ? "asc" : "desc" });
 
-  const filterKey = JSON.stringify(filter);
-  const matches = useMemo(() => {
-    const parsed = JSON.parse(filterKey) as Filter;
-    return data ? sortRows(applyFilter(data, parsed), parsed.sort_by, parsed.sort_dir) : [];
-  }, [data, filterKey]);
+  // A couple of thousand rows: cheap enough to filter on every render.
+  const matches = data ? sortRows(applyFilter(data, filter), filter.sort_by, filter.sort_dir) : [];
 
   const view = paginate(matches, page);
 
