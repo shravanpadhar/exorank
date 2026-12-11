@@ -1,5 +1,6 @@
 /** Prompts. The explain prompt is built only from our own data: no visitor text enters it. */
 import { featureInfo } from "../features";
+import { formatPercent } from "../format";
 import type { Candidate } from "../schemas";
 import type { ChatMessage } from "./client";
 
@@ -10,6 +11,8 @@ export const EXPLAIN_SYSTEM = `You explain machine-learning results about Kepler
 Rules:
 - Use ONLY the numbers given in the DATA block. Never invent values, names, or discoveries.
 - The probability comes from a statistical model. It is NOT a confirmation. Say that once.
+- State the probability exactly as given. Never call it certain, and make no claim about how often the model was right in tests.
+- A factor only raised or lowered the score. Never say it proves, confirms or matches a real planet.
 - Explain the top factors in plain English: what each measures and whether it pushed the score up or down.
 - Compare size to Earth or Jupiter only if planet radius is given.
 - 90–130 words. No headings. No lists longer than 3 items. No emojis.
@@ -32,7 +35,7 @@ export function buildExplainUser(c: Candidate): string {
   const lines = [
     "DATA",
     `koi: ${c.koi}`,
-    `model_probability: ${c.prob.toFixed(2)} (calibrated; about ${Math.round(c.prob * 100)} of 100 similar signals were real planets in held-out tests)`,
+    `model_probability: ${formatPercent(c.prob)} (an estimate from a statistical model)`,
   ];
   if (c.prad_earth !== null) lines.push(`planet_radius_earth: ${value(c.prad_earth)}`);
   if (c.period_days !== null) lines.push(`orbital_period_days: ${value(c.period_days)}`);

@@ -6,15 +6,13 @@ A gradient-boosted model trained on the planets NASA has already confirmed or re
 
 > High probability ≠ confirmed planet. Confirmation needs follow-up observations.
 
-> **Status:** the code is complete, but the model has not been run yet. `web/public/data/` holds made-up sample data, and the site shows a banner saying so until you replace it with the notebook export.
-
 ## What a reviewer should look at
 
 | Signal | How the project shows it |
 |---|---|
 | Data leakage | Physics-only model, compared with one that is given NASA's vetting flags |
 | Correct validation | Splits and cross-validation grouped by star (`kepid`) |
-| Trustworthy probabilities | Isotonic calibration on a separate group split, reliability curve, Brier score |
+| Trustworthy probabilities | Reliability curve and Brier score reported before and after isotonic calibration |
 | Domain features | Transit-depth and transit-duration consistency checks |
 | Explainability | SHAP top-5 factors per candidate |
 | Real-world check | Prospective backtest: old snapshot ranking against NASA's later decisions |
@@ -22,14 +20,19 @@ A gradient-boosted model trained on the planets NASA has already confirmed or re
 
 ## Headline metrics
 
-Filled in from `web/public/data/metrics.json` after the Kaggle run.
+From the Kaggle run of 11 December 2026: 9,564 signals (2,748 confirmed, 4,839 false positives, 1,977 open candidates, of which 265 score above 90%).
 
-| Metric (held-out stars) | Value |
+| Metric (held-out stars, n = 1,546) | Value |
 |---|---|
-| ROC-AUC | _pending_ |
-| PR-AUC | _pending_ |
-| Brier score | _pending_ |
-| ROC-AUC with vetting flags (leaky, comparison only) | _pending_ |
+| ROC-AUC | 0.983 |
+| PR-AUC | 0.964 |
+| Brier score | 0.044 |
+| 5-fold star-grouped CV ROC-AUC | 0.982 ± 0.004 |
+| ROC-AUC with vetting flags (leaky, comparison only) | 1.000 |
+
+**Backtest:** ranking an older snapshot's open candidates, all of the top 100 were later confirmed against 9% of the bottom 100 (ROC-AUC 0.951 on the 591 since resolved, of which 75% were confirmed).
+
+Isotonic calibration did not improve the Brier score here (0.042 before, 0.044 after). A random forest matched the test ROC-AUC (0.983); gradient boosting was slightly ahead in cross-validation (0.982 against 0.980).
 
 ## The leakage ablation
 

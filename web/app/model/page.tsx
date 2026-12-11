@@ -5,7 +5,7 @@ import { CalibrationChart, PrChart, RocChart } from "@/components/LazyCharts";
 import StatTile from "@/components/StatTile";
 import { getFeatureImportance, getMeta, getMetrics } from "@/lib/data";
 import { featureInfo } from "@/lib/features";
-import { formatCount, formatDate, formatMetric, formatPercent } from "@/lib/format";
+import { formatCount, formatDate, formatMetric } from "@/lib/format";
 import { LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -102,9 +102,9 @@ export default function ModelPage() {
             {formatCount(backtest.n_old_candidates)} open candidates.
           </p>
           <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <StatTile label={`Top ${backtest.top_k} later confirmed`} value={formatPercent(backtest.top_confirmed_rate)} />
-            <StatTile label={`Bottom ${backtest.top_k} later confirmed`} value={formatPercent(backtest.bottom_confirmed_rate)} />
-            <StatTile label="All resolved confirmed" value={formatPercent(backtest.base_rate)} />
+            <StatTile label={`Top ${backtest.top_k} later confirmed`} value={`${Math.round(backtest.top_confirmed_rate * 100)}%`} />
+            <StatTile label={`Bottom ${backtest.top_k} later confirmed`} value={`${Math.round(backtest.bottom_confirmed_rate * 100)}%`} />
+            <StatTile label="All resolved confirmed" value={`${Math.round(backtest.base_rate * 100)}%`} />
             <StatTile label="Ranking ROC-AUC" value={formatMetric(backtest.roc_auc)} />
           </dl>
         </section>

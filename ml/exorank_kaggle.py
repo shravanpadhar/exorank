@@ -618,6 +618,8 @@ SYSTEM_PROMPT = """You explain machine-learning results about Kepler exoplanet c
 Rules:
 - Use ONLY the numbers given in the DATA block. Never invent values, names, or discoveries.
 - The probability comes from a statistical model. It is NOT a confirmation. Say that once.
+- State the probability exactly as given. Never call it certain, and make no claim about how often the model was right in tests.
+- A factor only raised or lowered the score. Never say it proves, confirms or matches a real planet.
 - Explain the top factors in plain English: what each measures and whether it pushed the score up or down.
 - Compare size to Earth or Jupiter only if planet radius is given.
 - 90–130 words. No headings. No lists longer than 3 items. No emojis.
@@ -632,9 +634,10 @@ def fmt(v):
 
 def build_user_prompt(c):
     c = jsonable(c)
+    p = c["prob"]
+    pct = ">99%" if p > 0.99 else "<1%" if p < 0.01 else f"{round(p * 100)}%"
     lines = ["DATA", f"koi: {c['koi']}",
-             f"model_probability: {c['prob']:.2f} (calibrated; about {round(c['prob'] * 100)} "
-             "of 100 similar signals were real planets in held-out tests)"]
+             f"model_probability: {pct} (an estimate from a statistical model)"]
     for key, name in [("prad_earth", "planet_radius_earth"),
                       ("period_days", "orbital_period_days"),
                       ("teq_k", "equilibrium_temp_k")]:

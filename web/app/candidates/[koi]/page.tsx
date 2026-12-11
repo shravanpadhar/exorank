@@ -62,8 +62,8 @@ export default async function CandidatePage({ params }: Props) {
         </p>
         <ProbabilityBadge prob={c.prob} large />
         <p className="max-w-3xl">
-          The model gives this signal a {formatPercent(c.prob)} chance of being a real planet. In plain terms: of
-          100 signals scored like this in testing, about {Math.round(c.prob * 100)} were planets. {DISCLAIMER}
+          The model gives this signal a {formatPercent(c.prob)} chance of being a real planet. It is an estimate
+          for a signal that is still open, so treat it as a ranking aid. {DISCLAIMER}
         </p>
       </header>
 

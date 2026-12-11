@@ -11,7 +11,7 @@ describe("prompts", () => {
       [
         "DATA",
         "koi: K00752.02",
-        "model_probability: 0.97 (calibrated; about 97 of 100 similar signals were real planets in held-out tests)",
+        "model_probability: 97% (an estimate from a statistical model)",
         "planet_radius_earth: 2.3",
         "orbital_period_days: 54.4",
         "equilibrium_temp_k: 512",

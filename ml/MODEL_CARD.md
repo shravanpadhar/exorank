@@ -1,6 +1,6 @@
 # Model card: ExoRank
 
-> Metrics marked _pending_ are filled in from the Kaggle run. No model has been trained yet.
+> Results are from the Kaggle run of 11 December 2026 (scikit-learn 1.6.1).
 
 ## Intended use
 
@@ -33,12 +33,14 @@ Never used by the main model: `koi_disposition`, `koi_pdisposition`, `koi_score`
 
 | Metric | Value |
 |---|---|
-| Test ROC-AUC | _pending_ |
-| Test PR-AUC | _pending_ |
-| Brier, before → after calibration | _pending_ |
-| CV ROC-AUC (mean ± std) | _pending_ |
-| Ablation: with vetting flags | _pending_ |
-| Backtest: top vs bottom confirmed rate | _pending_ |
+| Test ROC-AUC | 0.9826 |
+| Test PR-AUC | 0.9645 |
+| Brier, before → after calibration | 0.0422 → 0.0437 (slightly worse) |
+| CV ROC-AUC (mean ± std) | 0.9818 ± 0.0037 |
+| Ablation: with vetting flags | 1.0000 |
+| Backtest: top vs bottom confirmed rate | 100% vs 9% (top and bottom 100; AUC 0.951, n = 591, base rate 75%) |
+
+Baselines, test / CV ROC-AUC: logistic regression 0.963 / 0.958, random forest 0.983 / 0.980.
 
 ## Limitations
 
