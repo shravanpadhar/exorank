@@ -65,7 +65,7 @@ export default function ScatterPeriodRadius() {
     maintainAspectRatio: false,
     scales: {
       x: { type: "logarithmic", title: axisTitle("Orbital period (days)"), ticks: { maxTicksLimit: narrow ? 4 : 8 } },
-      y: { type: "logarithmic", title: axisTitle("Planet radius (Earth radii)"), ticks: { maxTicksLimit: narrow ? 4 : 8 } },
+      y: { type: "logarithmic", title: axisTitle(narrow ? "Radius (Earth radii)" : "Planet radius (Earth radii)"), ticks: { maxTicksLimit: narrow ? 4 : 8 } },
     },
     plugins: {
       legend: { position: "bottom", labels: { usePointStyle: true } },
@@ -93,7 +93,7 @@ export default function ScatterPeriodRadius() {
         headers: ["Candidate (top 50)", "Probability", "Period (days)", "Radius (Earth radii)"],
         rows: top.map((p) => [p.koi, formatPercent(p.prob), formatNumber(p.x), formatNumber(p.y)]),
       }}
-      heightClass="aspect-[4/3] lg:aspect-[16/9]"
+      heightClass="aspect-[3/4] sm:aspect-[4/3] lg:aspect-[16/9]"
     >
       <Scatter data={data} options={options} />
     </ChartFrame>

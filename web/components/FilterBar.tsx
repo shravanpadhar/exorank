@@ -80,7 +80,7 @@ function Controls({ filter, onChange }: Props) {
           <input
             type="search"
             className="input num mt-1"
-            placeholder="K00752"
+            placeholder="e.g. K00752"
             maxLength={20}
             value={filter.q ?? ""}
             onChange={(e) => onChange({ ...filter, q: e.target.value || undefined })}
@@ -130,8 +130,9 @@ export default function FilterBar(props: Props) {
     );
   }
 
+  // A wrapper, so the parent's spacing classes cannot override the dialog's margins.
   return (
-    <>
+    <div>
       <button type="button" className="btn w-full" onClick={() => sheet.current?.showModal()}>
         Filters{active > 0 ? ` (${active} active)` : ""}
       </button>
@@ -150,6 +151,6 @@ export default function FilterBar(props: Props) {
           </button>
         </div>
       </dialog>
-    </>
+    </div>
   );
 }
