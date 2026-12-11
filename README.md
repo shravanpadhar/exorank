@@ -2,7 +2,7 @@
 
 A gradient-boosted model trained on the planets NASA has already confirmed or rejected, used to rank the Kepler candidates nobody has confirmed yet.
 
-**Live demo:** coming soon · **Kaggle notebook:** coming soon
+**Live demo:** https://exorank-woad.vercel.app · **Kaggle notebook:** coming soon
 
 > High probability ≠ confirmed planet. Confirmation needs follow-up observations.
 
